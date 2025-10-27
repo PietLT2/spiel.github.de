@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pong — Arcade Hub</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="container game-wrap">
+<h1>Pong</h1>
+<div>
+<button onclick="location.href='/index.html'">Zurück</button>
+</div>
+<canvas id="pong" width="640" height="360"></canvas>
+</main>
+<script>
+const cvs = document.getElementById('pong'); const c = cvs.getContext('2d');
+let p1 = {x:10,y:120,w:10,h:120}, p2 = {x:cvs.width-20,y:120,w:10,h:120}, ball = {x:cvs.width/2,y:cvs.height/2, vx:4, vy:3, r:8};
+function draw(){ c.clearRect(0,0,cvs.width,cvs.height); c.fillStyle='white'; c.fillRect(p1.x,p1.y,p1.w,p1.h); c.fillRect(p2.x,p2.y,p2.w,p2.h); c.beginPath(); c.arc(ball.x,ball.y,ball.r,0,Math.PI*2); c.fill(); }
+function loop(){ ball.x += ball.vx; ball.y += ball.vy; if(ball.y<ball.r||ball.y>cvs.height-ball.r) ball.vy *= -1; // paddle collisions
+if(ball.x - ball.r < p1.x + p1.w && ball.y>p1.y && ball.y<p1.y+p1.h) ball.vx = Math.abs(ball.vx);
+if(ball.x + ball.r > p2.x && ball.y>p2.y && ball.y<p2.y+p2.h) ball.vx = -Math.abs(ball.vx);
+// simple AI for p2
+p2.y += (ball.y - (p2.y + p2.h/2)) * 0.06;
+// reset if out
+if(ball.x < -50 || ball.x > cvs.width+50){ ball.x = cvs.width/2; ball.y = cvs.height/2; ball.vx = 4*(Math.random()>0.5?1:-1); ball.vy = 3*(Math.random()>0.5?1:-1); }
+draw(); requestAnimationFrame(loop);
+}
+loop();
+// player control
+window.addEventListener('mousemove', e=>{ const rect = cvs.getBoundingClientRect(); const y = e.clientY - rect.top; p1.y = Math.max(0, Math.min(cvs.height - p1.h, y - p1.h/2)); });
+</script>
+</body>
+</html>

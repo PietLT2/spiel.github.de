@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClickRush 2.0 — Arcade Hub</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="container game-wrap">
+<h1>ClickRush 2.0</h1>
+<div>
+<button onclick="location.href='/index.html'">Zurück</button>
+</div>
+<div style="display:flex;gap:18px;align-items:center;">
+<div>
+<button id="clickBtn" style="padding:22px 28px;font-size:20px;border-radius:12px;">Click</button>
+</div>
+<div>
+<div>Points: <span id="points">0</span></div>
+<div>Per Click: <span id="perClick">1</span></div>
+<button id="upgrade" style="margin-top:8px;padding:8px 12px">Upgrade (10)</button>
+</div>
+</div>
+</main>
+<script>
+let points = 0; let perClick = 1; let upgradeCost = 10;
+const pointsEl = document.getElementById('points');
+const perClickEl = document.getElementById('perClick');
+const upgradeBtn = document.getElementById('upgrade');
+const clickBtn = document.getElementById('clickBtn');
+
+
+function refresh(){ pointsEl.textContent = points; perClickEl.textContent = perClick; upgradeBtn.textContent = `Upgrade (${upgradeCost})`; }
+clickBtn.addEventListener('click', ()=>{ points += perClick; refresh(); });
+upgradeBtn.addEventListener('click', ()=>{
+if(points >= upgradeCost){ points -= upgradeCost; perClick += 1; upgradeCost = Math.floor(upgradeCost * 1.8); refresh(); }
+});
+refresh();
+</script>
+</body>
+</html>
